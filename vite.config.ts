@@ -7,7 +7,15 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
 // Use Nitro for Vercel and keep the existing Netlify adapter as a free fallback.
-const deploymentAdapter = process.env.VERCEL ? nitro() : netlify();
+const deploymentAdapter = process.env.VERCEL
+  ? nitro()
+  : netlify({
+      dev: {
+        edgeFunctions: {
+          enabled: false,
+        },
+      },
+    });
 
 export default defineConfig({
   server: {
