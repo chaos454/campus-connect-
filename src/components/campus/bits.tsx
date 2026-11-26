@@ -20,7 +20,7 @@ export function Avatar({ name, src, size = "md" }: { name: string; src?: string 
   const tint = TINTS[name.length % TINTS.length];
   const s = size === "lg" ? "size-20 text-2xl" : size === "sm" ? "size-9 text-xs" : "size-12 text-sm";
   return <span className={cn("relative grid shrink-0 place-items-center overflow-hidden rounded-full font-bold", tint, s)}>
-    {src && !imageFailed ? <img src={src} alt="" className="absolute inset-0 size-full object-cover" onError={() => setImageFailed(true)} /> : initials(name)}
+    {src && !imageFailed ? <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" onError={() => setImageFailed(true)} /> : initials(name)}
   </span>;
 }
 

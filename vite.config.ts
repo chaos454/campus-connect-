@@ -6,18 +6,12 @@ import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
-// Use Nitro for Vercel and keep the existing Netlify adapter as a free fallback.
-const deploymentAdapter = process.env.VERCEL
-  ? nitro()
-  : netlify({
-      dev: {
-        edgeFunctions: {
-          enabled: false,
-        },
-      },
-    });
+// Use Nitro for local development and Vercel. Load Netlify only for its build,
+// so local `npm run dev` never reads or writes Netlify's global account config.
+export default defineConfig(({ command }) => {
+  const deploymentAdapter = command === "build" && !process.env.VERCEL ? netlify() : nitro();
 
-export default defineConfig({
+  return {
   server: {
     port: 3000,
   },
@@ -36,4 +30,5 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 1200,
   },
+  };
 });

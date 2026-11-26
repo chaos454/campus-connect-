@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { ReportContentButton } from "@/components/campus/report-content-button";
 import { supabase } from "@/integrations/supabase/client";
-import { feedQuery, timeAgo } from "@/lib/social";
+import { feedQuery, myId, timeAgo } from "@/lib/social";
 
 export const Route = createFileRoute("/_authenticated/feed")({
   head: () => ({ meta: [{ title: "Feed — Campus" }, { name: "description", content: "Updates from students at your college." }] }),
@@ -31,9 +31,9 @@ function Feed() {
       let image_url: string | null = null;
       let path: string | null = null;
       if (image) {
-        const user = (await supabase.auth.getUser()).data.user;
-        if (!user) throw new Error("Please sign in again before posting.");
-        path = `${user.id}/${crypto.randomUUID()}`;
+        const userId = await myId();
+        if (!userId) throw new Error("Please sign in again before posting.");
+        path = `${userId}/${crypto.randomUUID()}`;
         const { error: uploadError } = await supabase.storage.from("campus-post-images").upload(path, image, { contentType: image.type });
         if (uploadError) throw uploadError;
         image_url = supabase.storage.from("campus-post-images").getPublicUrl(path).data.publicUrl;
@@ -80,16 +80,37 @@ function Feed() {
 type P = Awaited<ReturnType<NonNullable<ReturnType<typeof feedQuery>["queryFn"]>>>[number];
 
 function PostCard({ p, refresh, onError }: { p: P; refresh: () => void; onError: () => void }) {
+  const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const like = useMutation({
     mutationFn: async () => {
+      const userId = await myId();
+      if (!userId) throw new Error("Please sign in again.");
       const { error } = p.liked
-        ? await supabase.from("post_likes").delete().eq("post_id", p.id).eq("user_id", (await supabase.auth.getUser()).data.user!.id)
+        ? await supabase.from("post_likes").delete().eq("post_id", p.id).eq("user_id", userId)
         : await supabase.from("post_likes").insert({ post_id: p.id });
       if (error) throw error;
     },
-    onSuccess: refresh, onError,
+    onMutate: async () => {
+      await qc.cancelQueries({ queryKey: ["feed"] });
+      const userId = await myId();
+      if (!userId) throw new Error("Please sign in again.");
+      const previous = qc.getQueriesData<P[]>({ queryKey: ["feed"] });
+      qc.setQueriesData<P[]>({ queryKey: ["feed"] }, (items) => items?.map((item) => {
+        if (item.id !== p.id) return item;
+        const post_likes = p.liked
+          ? item.post_likes.filter((likeRow) => likeRow.user_id !== userId)
+          : [...item.post_likes, { user_id: userId }];
+        return { ...item, liked: !p.liked, post_likes };
+      }));
+      return { previous };
+    },
+    onError: (_error, _variables, context) => {
+      context?.previous.forEach(([key, value]) => qc.setQueryData(key, value));
+      onError();
+    },
+    onSettled: refresh,
   });
   const comment = useMutation({
     mutationFn: async () => {
@@ -130,7 +151,7 @@ function PostCard({ p, refresh, onError }: { p: P; refresh: () => void; onError:
       {p.image_url && <img src={p.image_url} alt="Image shared in this post" loading="lazy" className="mt-4 max-h-[32rem] w-full rounded-xl object-cover" />}
       {p.visibility === "all" && p.colleges?.name && <p className="mt-2 text-xs text-muted-foreground">Shared across colleges · {p.colleges.name}</p>}
       <div className="mt-4 flex gap-4 text-sm text-muted-foreground">
-        <button onClick={() => like.mutate()} className={`flex items-center gap-1.5 ${p.liked ? "text-primary" : "hover:text-foreground"}`}>
+        <button aria-pressed={p.liked} disabled={like.isPending} onClick={() => like.mutate()} className={`flex items-center gap-1.5 disabled:opacity-60 ${p.liked ? "text-primary" : "hover:text-foreground"}`}>
           <Heart className={`size-4 ${p.liked ? "fill-current" : ""}`} /> {p.post_likes.length}
         </button>
         <button onClick={() => setOpen(!open)} className="flex items-center gap-1.5 hover:text-foreground">

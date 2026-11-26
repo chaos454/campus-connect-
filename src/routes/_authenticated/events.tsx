@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
-import { eventsQuery } from "@/lib/social";
+import { eventsQuery, myId } from "@/lib/social";
 import { meQuery } from "@/lib/campus";
 import { ReportContentButton } from "@/components/campus/report-content-button";
 
@@ -41,7 +41,8 @@ function Events() {
   });
   const rsvp = useMutation({
     mutationFn: async ({ id, on }: { id: string; on: boolean }) => {
-      const uid = (await supabase.auth.getUser()).data.user!.id;
+      const uid = await myId();
+      if (!uid) throw new Error("Please sign in again.");
       const { error } = on
         ? await supabase.from("event_rsvps").delete().eq("event_id", id).eq("user_id", uid)
         : await supabase.from("event_rsvps").insert({ event_id: id });

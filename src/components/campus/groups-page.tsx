@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
-import { groupsQuery, type GroupKind } from "@/lib/social";
+import { groupsQuery, myId, type GroupKind } from "@/lib/social";
 import { meQuery } from "@/lib/campus";
 import { ReportContentButton } from "@/components/campus/report-content-button";
 
@@ -45,7 +45,8 @@ export function GroupsPage({ kind }: { kind: GroupKind }) {
   });
   const toggle = useMutation({
     mutationFn: async ({ id, joined }: { id: string; joined: boolean }) => {
-      const uid = (await supabase.auth.getUser()).data.user!.id;
+      const uid = await myId();
+      if (!uid) throw new Error("Please sign in again.");
       const { error } = joined
         ? await supabase.from("group_members").delete().eq("group_id", id).eq("user_id", uid)
         : await supabase.from("group_members").insert({ group_id: id });

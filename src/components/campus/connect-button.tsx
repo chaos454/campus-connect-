@@ -4,14 +4,16 @@ import { Check, Clock, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import type { Student } from "@/lib/campus";
+import { myId } from "@/lib/social";
 
 export function ConnectButton({ s }: { s: Student }) {
   const qc = useQueryClient();
   const refresh = () => qc.invalidateQueries();
   const connect = useMutation({
     mutationFn: async () => {
-      const { data: u } = await supabase.auth.getUser();
-      const { error } = await supabase.from("connections").insert({ requester_id: u.user!.id, addressee_id: s.id });
+      const userId = await myId();
+      if (!userId) throw new Error("Please sign in again.");
+      const { error } = await supabase.from("connections").insert({ requester_id: userId, addressee_id: s.id });
       if (error) throw error;
     },
     onSuccess: () => { toast.success(`Request sent to ${s.full_name.split(" ")[0]}`); refresh(); },
@@ -19,9 +21,10 @@ export function ConnectButton({ s }: { s: Student }) {
   });
   const accept = useMutation({
     mutationFn: async () => {
-      const { data: u } = await supabase.auth.getUser();
+      const userId = await myId();
+      if (!userId) throw new Error("Please sign in again.");
       const { error } = await supabase.from("connections").update({ status: "accepted" })
-        .eq("requester_id", s.id).eq("addressee_id", u.user!.id);
+        .eq("requester_id", s.id).eq("addressee_id", userId);
       if (error) throw error;
     },
     onSuccess: () => { toast.success("You're now connected"); refresh(); },

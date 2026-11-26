@@ -56,15 +56,16 @@ export const exploreStudentsQuery = (filters: { search?: string; college?: strin
 export const meQuery = queryOptions({
   queryKey: ["me"],
   queryFn: async () => {
-    const { data: auth } = await supabase.auth.getUser();
-    if (!auth.user) return null;
+    const { data: auth } = await supabase.auth.getSession();
+    const user = auth.session?.user;
+    if (!user) return null;
     const { data: profile, error: profileError } = await supabase
       .from("profiles")
-      .select("*")
-      .eq("id", auth.user.id)
+      .select("id,college_id,full_name,username,branch,year,bio,interests,skills,looking_for,relationship_status,show_relationship,discoverable,discovery_scope,avatar_url")
+      .eq("id", user.id)
       .maybeSingle();
     if (profileError) throw profileError;
-    if (!profile) return { user: auth.user, profile: null };
+    if (!profile) return { user, profile: null };
 
     // Fetch the campus separately so profile loading does not depend on a
     // PostgREST foreign-key embed being present in its schema cache.
@@ -74,7 +75,7 @@ export const meQuery = queryOptions({
       .eq("id", profile.college_id)
       .maybeSingle();
     if (collegeError) throw collegeError;
-    return { user: auth.user, profile: { ...profile, colleges: college } };
+    return { user, profile: { ...profile, colleges: college } };
   },
 });
 

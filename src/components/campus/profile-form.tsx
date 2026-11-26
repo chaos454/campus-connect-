@@ -47,8 +47,9 @@ export function ProfileForm({ initial, mode, onDone }: { initial?: Partial<P>; m
     }
     setBusy(true);
     try {
-      const { data: u } = await supabase.auth.getUser();
-      const user = u.user!;
+      const { data: auth } = await supabase.auth.getSession();
+      const user = auth.session?.user;
+      if (!user) throw new Error("Please sign in again.");
       const college = await findCollege(user.email ?? "");
       if (!college) throw new Error("Your email isn't from a supported college.");
       if (!college.id) throw new Error("College verification is not ready yet. Ask the campus administrator to apply the latest database setup, then try again.");
@@ -90,9 +91,9 @@ export function ProfileForm({ initial, mode, onDone }: { initial?: Partial<P>; m
     }
     setBusy(true);
     try {
-      const { data: auth } = await supabase.auth.getUser();
-      if (!auth.user) throw new Error("Sign in again to update your photo.");
-      const path = `${auth.user.id}/avatar`;
+      const { data: auth } = await supabase.auth.getSession();
+      if (!auth.session?.user) throw new Error("Sign in again to update your photo.");
+      const path = `${auth.session.user.id}/avatar`;
       const { error } = await supabase.storage.from("campus-avatars").upload(path, file, { upsert: true, contentType: file.type });
       if (error) throw error;
       const { data } = supabase.storage.from("campus-avatars").getPublicUrl(path);

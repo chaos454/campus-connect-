@@ -65,7 +65,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mt-auto flex items-center gap-2 border-t pt-4">
           {profile && (
             <Link to="/u/$username" params={{ username: profile.username }} className="flex min-w-0 flex-1 items-center gap-2">
-              <Avatar name={profile.full_name} size="sm" />
+              <Avatar name={profile.full_name} src={profile.avatar_url} size="sm" />
               <span className="truncate text-sm font-medium">{profile.full_name}</span>
             </Link>
           )}

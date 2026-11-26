@@ -13,8 +13,8 @@ async function collegeMap(ids: string[]) {
 }
 
 export async function myId() {
-  const { data } = await supabase.auth.getUser();
-  return data.user?.id ?? "";
+  const { data } = await supabase.auth.getSession();
+  return data.session?.user.id ?? "";
 }
 
 export async function people(ids: string[]) {
