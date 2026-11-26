@@ -50,6 +50,20 @@
       "when": 1795700002000,
       "tag": "0006_allowlisted_colleges",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795700003000,
+      "tag": "0007_intercollege_network",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795700004000,
+      "tag": "0008_random_connect_api_refresh",
+      "breakpoints": true
     }
   ]
 }

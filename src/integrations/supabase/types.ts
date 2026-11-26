@@ -120,6 +120,7 @@ export type Database = {
           location: string | null
           starts_at: string
           title: string
+          visibility: string
         }
         Insert: {
           college_id?: string
@@ -130,6 +131,7 @@ export type Database = {
           location?: string | null
           starts_at: string
           title: string
+          visibility?: string
         }
         Update: {
           college_id?: string
@@ -140,6 +142,7 @@ export type Database = {
           location?: string | null
           starts_at?: string
           title?: string
+          visibility?: string
         }
         Relationships: [
           {
@@ -201,6 +204,7 @@ export type Database = {
           kind: string
           name: string
           tags: string[]
+          visibility: string
         }
         Insert: {
           college_id?: string
@@ -211,6 +215,7 @@ export type Database = {
           kind: string
           name: string
           tags?: string[]
+          visibility?: string
         }
         Update: {
           college_id?: string
@@ -221,6 +226,7 @@ export type Database = {
           kind?: string
           name?: string
           tags?: string[]
+          visibility?: string
         }
         Relationships: [
           {
@@ -354,6 +360,8 @@ export type Database = {
           college_id: string
           created_at: string
           id: string
+          image_url: string | null
+          visibility: string
         }
         Insert: {
           author_id?: string
@@ -361,6 +369,8 @@ export type Database = {
           college_id?: string
           created_at?: string
           id?: string
+          image_url?: string | null
+          visibility?: string
         }
         Update: {
           author_id?: string
@@ -368,6 +378,8 @@ export type Database = {
           college_id?: string
           created_at?: string
           id?: string
+          image_url?: string | null
+          visibility?: string
         }
         Relationships: [
           {
@@ -388,14 +400,17 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar_url: string | null
           bio: string | null
           branch: string | null
           college_id: string
           created_at: string
           discoverable: boolean
+          discovery_scope: string
           full_name: string
           id: string
           interests: string[]
+          skills: string[]
           looking_for: string[]
           relationship_status: string | null
           show_relationship: boolean
@@ -404,14 +419,17 @@ export type Database = {
           year: number | null
         }
         Insert: {
+          avatar_url?: string | null
           bio?: string | null
           branch?: string | null
           college_id: string
           created_at?: string
           discoverable?: boolean
+          discovery_scope?: string
           full_name: string
           id: string
           interests?: string[]
+          skills?: string[]
           looking_for?: string[]
           relationship_status?: string | null
           show_relationship?: boolean
@@ -420,14 +438,17 @@ export type Database = {
           year?: number | null
         }
         Update: {
+          avatar_url?: string | null
           bio?: string | null
           branch?: string | null
           college_id?: string
           created_at?: string
           discoverable?: boolean
+          discovery_scope?: string
           full_name?: string
           id?: string
           interests?: string[]
+          skills?: string[]
           looking_for?: string[]
           relationship_status?: string | null
           show_relationship?: boolean
@@ -455,6 +476,19 @@ export type Database = {
         Args: { _ids: string[] }
         Returns: {
           branch: string
+          full_name: string
+          id: string
+          username: string
+          year: number
+        }[]
+      }
+      campus_people_v2: {
+        Args: { _ids: string[] }
+        Returns: {
+          avatar_url: string
+          branch: string
+          college_name: string
+          college_short_name: string
           full_name: string
           id: string
           username: string
@@ -494,6 +528,72 @@ export type Database = {
           year: number
         }[]
       }
+      campus_students_v2: {
+        Args: { _limit?: number; _search?: string }
+        Returns: {
+          avatar_url: string
+          bio: string
+          branch: string
+          college_name: string
+          college_short_name: string
+          connection_status: string
+          full_name: string
+          id: string
+          interests: string[]
+          is_requester: boolean
+          looking_for: string[]
+          relationship_status: string
+          shared: number
+          username: string
+          year: number
+        }[]
+      }
+      explore_student: {
+        Args: { _username: string }
+        Returns: {
+          avatar_url: string
+          bio: string
+          branch: string
+          college_id: string
+          college_name: string
+          college_short_name: string
+          connection_status: string
+          full_name: string
+          id: string
+          interests: string[]
+          is_requester: boolean
+          looking_for: string[]
+          skills: string[]
+          username: string
+          year: number
+        }[]
+      }
+      explore_students: {
+        Args: { _branch?: string; _college?: string; _interest?: string; _limit?: number; _offset?: number; _search?: string; _year?: number }
+        Returns: {
+          avatar_url: string
+          bio: string
+          branch: string
+          college_id: string
+          college_name: string
+          college_short_name: string
+          connection_status: string
+          full_name: string
+          id: string
+          interests: string[]
+          is_requester: boolean
+          looking_for: string[]
+          shared: number
+          skills: string[]
+          username: string
+          year: number
+        }[]
+      }
+      block_student: { Args: { _other: string }; Returns: undefined }
+      unblock_student: { Args: { _other: string }; Returns: undefined }
+      my_blocked_students: { Args: never; Returns: { college_short_name: string; full_name: string; id: string; username: string }[] }
+      report_student: { Args: { _other: string; _reason: string }; Returns: undefined }
+      report_community_content: { Args: { _id: string; _kind: string; _reason: string }; Returns: undefined }
       college_for_email: { Args: { _email: string }; Returns: string }
       lookup_college_for_email: {
         Args: { _email: string }
@@ -505,6 +605,22 @@ export type Database = {
         Args: never
         Returns: {
           branch: string
+          connection_id: string
+          full_name: string
+          id: string
+          incoming: boolean
+          status: string
+          username: string
+          year: number
+        }[]
+      }
+      my_connections_v2: {
+        Args: never
+        Returns: {
+          avatar_url: string
+          branch: string
+          college_name: string
+          college_short_name: string
           connection_id: string
           full_name: string
           id: string
@@ -526,6 +642,11 @@ export type Database = {
       anonymous_chat_cancel: { Args: never; Returns: undefined }
       anonymous_chat_block: { Args: { _room: string }; Returns: undefined }
       anonymous_chat_report: { Args: { _reason: string; _room: string }; Returns: undefined }
+      random_connect_match: { Args: { _topics?: string[] }; Returns: Json }
+      random_connect_resume: { Args: never; Returns: Json }
+      random_connect_end: { Args: { _session: string; _skip?: boolean }; Returns: undefined }
+      random_connect_leave: { Args: never; Returns: undefined }
+      random_connect_report: { Args: { _reason: string; _session: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

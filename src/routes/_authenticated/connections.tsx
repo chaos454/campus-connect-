@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_authenticated/connections")({
   component: Connections,
 });
 
-type Row = { connection_id: string; status: string; incoming: boolean; id: string; full_name: string; username: string; branch: string | null; year: number | null };
+type Row = { connection_id: string; status: string; incoming: boolean; id: string; full_name: string; username: string; branch: string | null; year: number | null; college_name?: string; college_short_name?: string; avatar_url?: string | null };
 
 function Connections() {
   const qc = useQueryClient();
@@ -49,10 +49,10 @@ function Connections() {
             {g.items.map((r) => (
               <div key={r.connection_id} className="flex items-center gap-3 p-4">
                 <Link to="/u/$username" params={{ username: r.username }} className="flex min-w-0 flex-1 items-center gap-3">
-                  <Avatar name={r.full_name} size="sm" />
+                  <Avatar name={r.full_name} src={r.avatar_url} size="sm" />
                   <div className="min-w-0">
                     <div className="truncate font-semibold">{r.full_name}</div>
-                    <div className="truncate text-xs text-muted-foreground">{[r.branch, yearLabel(r.year)].filter(Boolean).join(" · ")}</div>
+                    <div className="truncate text-xs text-muted-foreground">{[r.college_short_name, r.branch, yearLabel(r.year)].filter(Boolean).join(" · ")}</div>
                   </div>
                 </Link>
                 {r.status === "pending" && r.incoming && <Button size="sm" onClick={() => act.mutate({ id: r.connection_id, accept: true })}>Accept</Button>}

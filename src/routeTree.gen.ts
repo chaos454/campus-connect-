@@ -16,12 +16,14 @@ import { Route as AuthenticatedCommunitiesRouteImport } from './routes/_authenti
 import { Route as AuthenticatedConnectionsRouteImport } from './routes/_authenticated/connections'
 import { Route as AuthenticatedDiscoverRouteImport } from './routes/_authenticated/discover'
 import { Route as AuthenticatedEventsRouteImport } from './routes/_authenticated/events'
+import { Route as AuthenticatedExploreCollegesRouteImport } from './routes/_authenticated/explore-colleges'
 import { Route as AuthenticatedFeedRouteImport } from './routes/_authenticated/feed'
 import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
 import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedProjectsRouteImport } from './routes/_authenticated/projects'
 import { Route as AuthenticatedRandomChatRouteImport } from './routes/_authenticated/random-chat'
+import { Route as AuthenticatedRandomConnectRouteImport } from './routes/_authenticated/random-connect'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedStudyGroupsRouteImport } from './routes/_authenticated/study-groups'
 import { Route as AuthenticatedUUsernameRouteImport } from './routes/_authenticated/u.$username'
@@ -62,6 +64,12 @@ const AuthenticatedEventsRoute = AuthenticatedEventsRouteImport.update({
   path: '/events',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedExploreCollegesRoute =
+  AuthenticatedExploreCollegesRouteImport.update({
+    id: '/explore-colleges',
+    path: '/explore-colleges',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedFeedRoute = AuthenticatedFeedRouteImport.update({
   id: '/feed',
   path: '/feed',
@@ -92,6 +100,12 @@ const AuthenticatedRandomChatRoute = AuthenticatedRandomChatRouteImport.update({
   path: '/random-chat',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedRandomConnectRoute =
+  AuthenticatedRandomConnectRouteImport.update({
+    id: '/random-connect',
+    path: '/random-connect',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -116,12 +130,14 @@ export interface FileRoutesByFullPath {
   '/connections': typeof AuthenticatedConnectionsRoute
   '/discover': typeof AuthenticatedDiscoverRoute
   '/events': typeof AuthenticatedEventsRoute
+  '/explore-colleges': typeof AuthenticatedExploreCollegesRoute
   '/feed': typeof AuthenticatedFeedRoute
   '/home': typeof AuthenticatedHomeRoute
   '/messages': typeof AuthenticatedMessagesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/projects': typeof AuthenticatedProjectsRoute
   '/random-chat': typeof AuthenticatedRandomChatRoute
+  '/random-connect': typeof AuthenticatedRandomConnectRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/study-groups': typeof AuthenticatedStudyGroupsRoute
   '/u/$username': typeof AuthenticatedUUsernameRoute
@@ -133,12 +149,14 @@ export interface FileRoutesByTo {
   '/connections': typeof AuthenticatedConnectionsRoute
   '/discover': typeof AuthenticatedDiscoverRoute
   '/events': typeof AuthenticatedEventsRoute
+  '/explore-colleges': typeof AuthenticatedExploreCollegesRoute
   '/feed': typeof AuthenticatedFeedRoute
   '/home': typeof AuthenticatedHomeRoute
   '/messages': typeof AuthenticatedMessagesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/projects': typeof AuthenticatedProjectsRoute
   '/random-chat': typeof AuthenticatedRandomChatRoute
+  '/random-connect': typeof AuthenticatedRandomConnectRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/study-groups': typeof AuthenticatedStudyGroupsRoute
   '/u/$username': typeof AuthenticatedUUsernameRoute
@@ -152,12 +170,14 @@ export interface FileRoutesById {
   '/_authenticated/connections': typeof AuthenticatedConnectionsRoute
   '/_authenticated/discover': typeof AuthenticatedDiscoverRoute
   '/_authenticated/events': typeof AuthenticatedEventsRoute
+  '/_authenticated/explore-colleges': typeof AuthenticatedExploreCollegesRoute
   '/_authenticated/feed': typeof AuthenticatedFeedRoute
   '/_authenticated/home': typeof AuthenticatedHomeRoute
   '/_authenticated/messages': typeof AuthenticatedMessagesRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/projects': typeof AuthenticatedProjectsRoute
   '/_authenticated/random-chat': typeof AuthenticatedRandomChatRoute
+  '/_authenticated/random-connect': typeof AuthenticatedRandomConnectRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/study-groups': typeof AuthenticatedStudyGroupsRoute
   '/_authenticated/u/$username': typeof AuthenticatedUUsernameRoute
@@ -171,12 +191,14 @@ export interface FileRouteTypes {
     | '/connections'
     | '/discover'
     | '/events'
+    | '/explore-colleges'
     | '/feed'
     | '/home'
     | '/messages'
     | '/onboarding'
     | '/projects'
     | '/random-chat'
+    | '/random-connect'
     | '/settings'
     | '/study-groups'
     | '/u/$username'
@@ -188,12 +210,14 @@ export interface FileRouteTypes {
     | '/connections'
     | '/discover'
     | '/events'
+    | '/explore-colleges'
     | '/feed'
     | '/home'
     | '/messages'
     | '/onboarding'
     | '/projects'
     | '/random-chat'
+    | '/random-connect'
     | '/settings'
     | '/study-groups'
     | '/u/$username'
@@ -206,12 +230,14 @@ export interface FileRouteTypes {
     | '/_authenticated/connections'
     | '/_authenticated/discover'
     | '/_authenticated/events'
+    | '/_authenticated/explore-colleges'
     | '/_authenticated/feed'
     | '/_authenticated/home'
     | '/_authenticated/messages'
     | '/_authenticated/onboarding'
     | '/_authenticated/projects'
     | '/_authenticated/random-chat'
+    | '/_authenticated/random-connect'
     | '/_authenticated/settings'
     | '/_authenticated/study-groups'
     | '/_authenticated/u/$username'
@@ -274,6 +300,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEventsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/explore-colleges': {
+      id: '/_authenticated/explore-colleges'
+      path: '/explore-colleges'
+      fullPath: '/explore-colleges'
+      preLoaderRoute: typeof AuthenticatedExploreCollegesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/feed': {
       id: '/_authenticated/feed'
       path: '/feed'
@@ -316,6 +349,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRandomChatRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/random-connect': {
+      id: '/_authenticated/random-connect'
+      path: '/random-connect'
+      fullPath: '/random-connect'
+      preLoaderRoute: typeof AuthenticatedRandomConnectRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/settings': {
       id: '/_authenticated/settings'
       path: '/settings'
@@ -345,12 +385,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedConnectionsRoute: typeof AuthenticatedConnectionsRoute
   AuthenticatedDiscoverRoute: typeof AuthenticatedDiscoverRoute
   AuthenticatedEventsRoute: typeof AuthenticatedEventsRoute
+  AuthenticatedExploreCollegesRoute: typeof AuthenticatedExploreCollegesRoute
   AuthenticatedFeedRoute: typeof AuthenticatedFeedRoute
   AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
   AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedProjectsRoute: typeof AuthenticatedProjectsRoute
   AuthenticatedRandomChatRoute: typeof AuthenticatedRandomChatRoute
+  AuthenticatedRandomConnectRoute: typeof AuthenticatedRandomConnectRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedStudyGroupsRoute: typeof AuthenticatedStudyGroupsRoute
   AuthenticatedUUsernameRoute: typeof AuthenticatedUUsernameRoute
@@ -361,12 +403,14 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedConnectionsRoute: AuthenticatedConnectionsRoute,
   AuthenticatedDiscoverRoute: AuthenticatedDiscoverRoute,
   AuthenticatedEventsRoute: AuthenticatedEventsRoute,
+  AuthenticatedExploreCollegesRoute: AuthenticatedExploreCollegesRoute,
   AuthenticatedFeedRoute: AuthenticatedFeedRoute,
   AuthenticatedHomeRoute: AuthenticatedHomeRoute,
   AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedProjectsRoute: AuthenticatedProjectsRoute,
   AuthenticatedRandomChatRoute: AuthenticatedRandomChatRoute,
+  AuthenticatedRandomConnectRoute: AuthenticatedRandomConnectRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedStudyGroupsRoute: AuthenticatedStudyGroupsRoute,
   AuthenticatedUUsernameRoute: AuthenticatedUUsernameRoute,

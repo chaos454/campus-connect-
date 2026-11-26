@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { initials, yearLabel, type Student } from "@/lib/campus";
@@ -14,10 +15,13 @@ export function Logo({ className }: { className?: string }) {
 
 const TINTS = ["bg-accent text-accent-foreground", "bg-secondary text-secondary-foreground", "bg-ink text-ink-foreground", "bg-primary text-primary-foreground"];
 
-export function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md" | "lg" }) {
+export function Avatar({ name, src, size = "md" }: { name: string; src?: string | null; size?: "sm" | "md" | "lg" }) {
+  const [imageFailed, setImageFailed] = useState(false);
   const tint = TINTS[name.length % TINTS.length];
   const s = size === "lg" ? "size-20 text-2xl" : size === "sm" ? "size-9 text-xs" : "size-12 text-sm";
-  return <span className={cn("grid shrink-0 place-items-center rounded-full font-bold", tint, s)}>{initials(name)}</span>;
+  return <span className={cn("relative grid shrink-0 place-items-center overflow-hidden rounded-full font-bold", tint, s)}>
+    {src && !imageFailed ? <img src={src} alt="" className="absolute inset-0 size-full object-cover" onError={() => setImageFailed(true)} /> : initials(name)}
+  </span>;
 }
 
 export function Chip({ children, active, onClick }: { children: React.ReactNode; active?: boolean; onClick?: () => void }) {
@@ -33,7 +37,7 @@ export function StudentCard({ s }: { s: Student }) {
   return (
     <div className="group flex flex-col rounded-2xl bg-card p-5 shadow-card transition-transform hover:-translate-y-0.5">
       <Link to="/u/$username" params={{ username: s.username }} className="flex items-center gap-3">
-        <Avatar name={s.full_name} />
+        <Avatar name={s.full_name} src={s.avatar_url} />
         <div className="min-w-0">
           <div className="truncate font-semibold">{s.full_name}</div>
           <div className="truncate text-xs text-muted-foreground">
@@ -42,6 +46,7 @@ export function StudentCard({ s }: { s: Student }) {
         </div>
       </Link>
       {s.bio && <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{s.bio}</p>}
+      {s.college_short_name && <p className="mt-2 text-xs font-medium text-muted-foreground">{s.college_short_name}</p>}
       <div className="mt-3 flex flex-wrap gap-1.5">
         {s.interests.slice(0, 3).map((i) => <Chip key={i}>{i}</Chip>)}
       </div>

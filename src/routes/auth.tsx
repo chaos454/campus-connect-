@@ -56,7 +56,23 @@ function AuthPage() {
         if (!college) { toast.error("Please use your official college email."); return; }
         if (!college.id) { toast.error("Campus verification is not ready. Please ask the campus administrator to finish the Supabase database setup."); return; }
         if (password.length < 8) { toast.error("Password must be at least 8 characters."); return; }
-        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/home" } });
+        const { data, error } = await supabase.auth.signUp({
+  email,
+  password,
+  options: {
+    emailRedirectTo: window.location.origin + "/home"
+  }
+});
+
+if (error) throw error;
+
+console.log("Signup result:", {
+  userId: data.user?.id,
+  hasIdentity: !!data.user?.identities?.length,
+  hasSession: !!data.session
+});
+
+setSent(true);
         if (error) throw error;
         setSent(true);
       } else {

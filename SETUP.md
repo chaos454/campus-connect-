@@ -15,11 +15,19 @@ These are public client settings protected by database RLS. Never use a `service
 
 For a new project, open **SQL Editor → New query**, paste all of `SETUP_ALL.sql`, and run it once. This creates the schema, access policies, college directory, social features, and anonymous-chat functions. It does not create sample student profiles.
 
-For an existing project, apply migrations in order through `drizzle/migrations/0006_allowlisted_colleges.sql`, including the anonymous-chat and college-directory migrations. Do not re-run the one-shot setup over an existing database.
+For an existing project, apply migrations in order through `drizzle/migrations/0008_random_connect_api_refresh.sql`, including the anonymous-chat and college-directory migrations. Do not re-run the one-shot setup over an existing database.
 
-Anonymous-chat reports are stored in `public.anonymous_chat_reports`; the referenced room and `public.anonymous_chat_messages` retain the context for review. There is no in-app admin console yet. A trusted project administrator can review reports and their chat rows in the Supabase SQL Editor.
+Migration 0008 reasserts signed-in execute access for Random Connect and notifies PostgREST to reload its schema cache. If the app still reports a missing RPC, confirm the function exists in the same project URL configured in `.env.local`, then run this in the Supabase SQL Editor:
 
-The database accepts only domains in its administrator-seeded college directory. If a legitimate campus is missing, verify and add its domain in `public.colleges` before inviting its students. This avoids treating arbitrary academic-looking domains as approved campuses.
+```sql
+NOTIFY pgrst, 'reload schema';
+```
+
+Anonymous-chat reports are stored in `public.anonymous_chat_reports`; Random Connect and profile/content reports are stored in `public.random_connect_reports`, `public.student_reports`, and `public.community_reports`. A trusted project administrator can review the report tables and referenced chat/content in the Supabase SQL Editor. There is no in-app moderation console.
+
+The database accepts only domains in its administrator-seeded college directory. If a legitimate campus is missing, verify and add its domain in `public.colleges` before inviting its students. Students start discoverable only within their own college; they must choose “Discoverable by all Campus Connect colleges” to appear in Explore Colleges, publish across campuses, join Random Connect, or create network-visible groups/events. They can switch back to campus-only or hidden in Settings.
+
+Profile photos and post images use public Supabase Storage buckets for display. Anyone who obtains an image URL can load that image, so students should upload only a photo they are comfortable sharing with people who can view their profile or post.
 
 ## 3. Configure sign-in and confirmation email
 
@@ -38,7 +46,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. Sign up with a verified campus email, confirm it, then complete the profile form. Random chat requires at least two active students from the same college to match.
+Open <http://localhost:3000>. Sign up with a supported college email, confirm it, then complete the profile form. The existing anonymous Random chat matches students within the same college; Random Connect is a separate, identity-visible feature that requires two opted-in students from different colleges.
 
 ## 5. Hosting
 

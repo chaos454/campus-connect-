@@ -1,6 +1,6 @@
 # Campus Connect
 
-Private, verified social network for college students in India.
+Verified student network for meeting and collaborating with students at your college and across participating campuses.
 
 **Stack:** TanStack Start · React 19 · Supabase · Tailwind CSS v4 · shadcn/ui
 
@@ -31,10 +31,13 @@ See **[SETUP.md](./SETUP.md)** for database + auth setup, and **[DEPLOY.md](./DE
 
 ## College emails
 
-Students can sign up with official Indian academic emails:
+Students can sign up only with a domain approved in the Supabase college directory. Administrators maintain this allowlist in `public.colleges`; suffixes alone are not automatically trusted. Cross-college discovery is opt-in from Settings.
 
-- Any `*.ac.in` / `*.edu.in` / `*.res.in` domain
-- Built-in directory of Indian colleges and universities, completed in the database setup
+## Inter-college features
+
+- **Explore Colleges** shows profiles from other campuses only when the student has opted into network discovery.
+- **Random Connect** matches opted-in students from different colleges and reveals their profile to the match. The existing anonymous **Random chat** remains a separate same-college feature.
+- Feed posts, groups, and events can be campus-only or network-visible. Database policies enforce visibility and blocks.
 
 ## Project layout
 

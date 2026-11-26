@@ -1,7 +1,7 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Compass, Home, LogOut, Settings, Users, CalendarDays, FolderKanban, BookOpen, MessageCircle, UsersRound, Radio, Newspaper } from "lucide-react";
+import { Compass, Home, LogOut, Settings, Users, CalendarDays, FolderKanban, BookOpen, MessageCircle, UsersRound, Radio, Newspaper, Building2, MoreHorizontal } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { meQuery } from "@/lib/campus";
 import { Avatar, Logo } from "./bits";
@@ -10,8 +10,10 @@ import { ThemeToggle } from "./theme-toggle";
 const NAV = [
   { to: "/home", label: "Home", icon: Home },
   { to: "/discover", label: "Discover", icon: Compass },
+  { to: "/explore-colleges", label: "Explore Colleges", icon: Building2 },
   { to: "/connections", label: "Connections", icon: Users },
   { to: "/messages", label: "Messages", icon: MessageCircle },
+  { to: "/random-connect", label: "Random Connect", icon: Radio },
   { to: "/random-chat", label: "Random chat", icon: Radio },
   { to: "/feed", label: "Feed", icon: Newspaper },
   { to: "/communities", label: "Communities", icon: UsersRound },
@@ -22,6 +24,7 @@ const NAV = [
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
+  const [moreOpen, setMoreOpen] = useState(false);
   const { data, isLoading } = useQuery(meQuery);
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -85,13 +88,21 @@ export function AppShell({ children }: { children: ReactNode }) {
         {isLoading || !profile ? <div className="h-40 animate-pulse rounded-2xl bg-muted" /> : children}
       </main>
 
-      <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-20 flex overflow-x-auto border-t bg-card md:hidden">
-        {NAV.map((n) => (
-          <Link key={n.to} to={n.to} className="flex min-w-[72px] flex-1 flex-col items-center gap-1 py-2.5 text-[10px] text-muted-foreground"
+      <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
+        {NAV.filter((n) => ["/home", "/explore-colleges", "/random-connect", "/messages"].includes(n.to)).map((n) => (
+          <Link key={n.to} to={n.to} onClick={() => setMoreOpen(false)} className="flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium text-muted-foreground"
             activeProps={{ className: "!text-primary" }}>
-            <n.icon className="size-5" /> {n.label}
+            <n.icon className="size-5" /> <span className="truncate">{n.label}</span>
           </Link>
         ))}
+        <div className="relative flex min-w-0 justify-center">
+          {moreOpen && <div className="absolute bottom-full right-2 mb-2 grid w-60 gap-1 rounded-2xl border bg-card p-2 shadow-xl">
+            {NAV.filter((n) => !["/home", "/explore-colleges", "/random-connect", "/messages"].includes(n.to)).map((n) => <Link key={n.to} to={n.to} onClick={() => setMoreOpen(false)} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"><n.icon className="size-4" />{n.label}</Link>)}
+          </div>}
+          <button type="button" onClick={() => setMoreOpen((open) => !open)} aria-expanded={moreOpen} aria-label={moreOpen ? "Close more navigation" : "More navigation"} className="flex min-h-16 w-full flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium text-muted-foreground hover:text-foreground">
+            <MoreHorizontal className="size-5" /><span>More</span>
+          </button>
+        </div>
       </nav>
     </div>
   );

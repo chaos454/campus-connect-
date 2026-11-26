@@ -26,19 +26,55 @@ export type Student = {
   connection_status: string | null;
   is_requester: boolean | null;
   shared?: number;
+  avatar_url?: string | null;
+  skills?: string[];
+  college_id?: string;
+  college_name?: string;
+  college_short_name?: string;
 };
+
+export type DiscoveryScope = "college" | "all" | "hidden";
+
+export const exploreStudentsQuery = (filters: { search?: string; college?: string; branch?: string; year?: string; interest?: string; offset?: number }) =>
+  queryOptions({
+    queryKey: ["explore-students", filters],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("explore_students", {
+        ...(filters.search ? { _search: filters.search } : {}),
+        ...(filters.college ? { _college: filters.college } : {}),
+        ...(filters.branch ? { _branch: filters.branch } : {}),
+        ...(filters.year ? { _year: Number(filters.year) } : {}),
+        ...(filters.interest ? { _interest: filters.interest } : {}),
+        _limit: 24,
+        _offset: filters.offset ?? 0,
+      });
+      if (error) throw error;
+      return (data ?? []) as Student[];
+    },
+  });
 
 export const meQuery = queryOptions({
   queryKey: ["me"],
   queryFn: async () => {
     const { data: auth } = await supabase.auth.getUser();
     if (!auth.user) return null;
-    const { data: profile } = await supabase
+    const { data: profile, error: profileError } = await supabase
       .from("profiles")
-      .select("*, colleges(name, short_name, city)")
+      .select("*")
       .eq("id", auth.user.id)
       .maybeSingle();
-    return { user: auth.user, profile };
+    if (profileError) throw profileError;
+    if (!profile) return { user: auth.user, profile: null };
+
+    // Fetch the campus separately so profile loading does not depend on a
+    // PostgREST foreign-key embed being present in its schema cache.
+    const { data: college, error: collegeError } = await supabase
+      .from("colleges")
+      .select("name, short_name, city")
+      .eq("id", profile.college_id)
+      .maybeSingle();
+    if (collegeError) throw collegeError;
+    return { user: auth.user, profile: { ...profile, colleges: college } };
   },
 });
 
@@ -46,7 +82,7 @@ export const studentsQuery = (search: string) =>
   queryOptions({
     queryKey: ["students", search],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("campus_students", { ...(search ? { _search: search } : {}), _limit: 60 });
+      const { data, error } = await supabase.rpc("campus_students_v2", { ...(search ? { _search: search } : {}), _limit: 60 });
       if (error) throw error;
       return (data ?? []) as Student[];
     },
@@ -56,7 +92,7 @@ export const studentQuery = (username: string) =>
   queryOptions({
     queryKey: ["student", username],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("campus_student", { _username: username });
+      const { data, error } = await supabase.rpc("explore_student", { _username: username });
       if (error) throw error;
       return (data?.[0] ?? null) as Student | null;
     },
@@ -65,7 +101,7 @@ export const studentQuery = (username: string) =>
 export const connectionsQuery = queryOptions({
   queryKey: ["connections"],
   queryFn: async () => {
-    const { data, error } = await supabase.rpc("my_connections");
+    const { data, error } = await supabase.rpc("my_connections_v2");
     if (error) throw error;
     return data ?? [];
   },

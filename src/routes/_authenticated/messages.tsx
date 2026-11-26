@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_authenticated/messages")({
   component: Messages,
 });
 
-type Conn = { status: string; id: string; full_name: string; username: string; branch: string | null };
+type Conn = { status: string; id: string; full_name: string; username: string; branch: string | null; college_short_name?: string; avatar_url?: string | null };
 
 function Messages() {
   const { with: other } = Route.useSearch();
@@ -41,7 +41,7 @@ function Messages() {
   return (
     <AppShell>
       <h1 className="text-3xl font-extrabold">Messages</h1>
-      <div className="mt-6 grid h-[calc(100vh-14rem)] min-h-[420px] overflow-hidden rounded-2xl bg-card shadow-card md:grid-cols-[280px_1fr]">
+      <div className="mt-6 grid h-[calc(100dvh-15rem)] min-h-[20rem] overflow-hidden rounded-2xl bg-card shadow-card md:h-[calc(100vh-14rem)] md:min-h-[420px] md:grid-cols-[280px_1fr]">
         <div className={`overflow-y-auto border-r ${active ? "hidden md:block" : ""}`}>
           {friends.length === 0 && (
             <p className="p-5 text-sm text-muted-foreground">You can message people once you're connected. <Link to="/discover" className="font-semibold text-primary">Find classmates →</Link></p>
@@ -51,7 +51,7 @@ function Messages() {
             return (
               <button key={f.id} onClick={() => navigate({ to: "/messages", search: { with: f.id } })}
                 className={`flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-secondary ${f.id === other ? "bg-secondary" : ""}`}>
-                <Avatar name={f.full_name} size="sm" />
+                <Avatar name={f.full_name} src={f.avatar_url} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">{f.full_name}</span>
                   <span className="block truncate text-xs text-muted-foreground">{last ? last.body : "Say hi 👋"}</span>
@@ -90,8 +90,8 @@ function Thread({ friend }: { friend: Conn }) {
       <div className="flex items-center gap-3 border-b px-4 py-3">
         <Link to="/messages" search={{ with: undefined }} className="md:hidden" aria-label="Back"><ArrowLeft className="size-4" /></Link>
         <Link to="/u/$username" params={{ username: friend.username }} className="flex items-center gap-3">
-          <Avatar name={friend.full_name} size="sm" />
-          <span className="text-sm font-semibold">{friend.full_name}</span>
+          <Avatar name={friend.full_name} src={friend.avatar_url} size="sm" />
+          <span className="text-sm font-semibold">{friend.full_name}{friend.college_short_name ? ` · ${friend.college_short_name}` : ""}</span>
         </Link>
       </div>
       <div className="flex-1 space-y-2 overflow-y-auto p-4">
