@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils";
 import { initials, yearLabel, type Student } from "@/lib/campus";
 import { ConnectButton } from "./connect-button";
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, tone = "auto" }: { className?: string; tone?: "auto" | "light" }) {
   return (
-    <span className={cn("inline-flex items-center gap-2 font-extrabold tracking-tight", className)}>
-      <span className="grid size-7 place-items-center rounded-lg bg-primary text-[13px] text-primary-foreground">C</span>
-      CAMPUS
+    <span className={cn("inline-flex items-center gap-2.5 font-semibold tracking-[0.12em]", tone === "light" && "text-white", className)}>
+      <img src="/campus-sync-mark.svg" alt="" aria-hidden="true" className={cn("size-8 shrink-0 object-contain", tone === "light" ? "invert-0" : "invert dark:invert-0")} />
+      <span className="text-[11px]">CAMPUS <span className={tone === "light" ? "text-white/55" : "text-muted-foreground"}>SYNC</span></span>
     </span>
   );
 }
@@ -35,7 +35,7 @@ export function Chip({ children, active, onClick }: { children: React.ReactNode;
 
 export function StudentCard({ s }: { s: Student }) {
   return (
-    <div className="group flex flex-col rounded-2xl bg-card p-5 shadow-card transition-transform hover:-translate-y-0.5">
+    <div className="group flex flex-col border border-border/70 bg-card p-5 transition-colors hover:border-foreground/30">
       <Link to="/u/$username" params={{ username: s.username }} className="flex items-center gap-3">
         <Avatar name={s.full_name} src={s.avatar_url} />
         <div className="min-w-0">

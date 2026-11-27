@@ -1,102 +1,200 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ShieldCheck, Compass, Users, Ban } from "lucide-react";
+import { ArrowDown, ArrowRight, Compass, LockKeyhole, ShieldCheck, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/campus/bits";
-import { ThemeToggle } from "@/components/campus/theme-toggle";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Campus — Find your people on campus" },
-      { name: "description", content: "A private network verified by your college email. Discover classmates, teammates and communities. Free and ad-free." },
-      { property: "og:title", content: "Campus — Find your people on campus" },
-      { property: "og:description", content: "A private network verified by your college email. Free and ad-free." },
+      { title: "Campus Sync — Your college. Your people." },
+      { name: "description", content: "Find classmates, teammates and people worth knowing — all in one place." },
+      { property: "og:title", content: "Campus Sync — Your college. Your people." },
+      { property: "og:description", content: "A student network for finding your people on campus." },
     ],
   }),
   component: Landing,
 });
 
-const NODES = [
-  { label: "AI/ML Club", sub: "32 people", x: "8%", y: "18%" },
-  { label: "Hackathon", sub: "3 open roles", x: "70%", y: "10%" },
-  { label: "Study group", sub: "Linear Algebra", x: "4%", y: "70%" },
-  { label: "Friends", sub: "4 mutuals", x: "72%", y: "72%" },
+const FEATURES = [
+  {
+    no: "01",
+    icon: ShieldCheck,
+    title: "Only your college",
+    detail: "A campus space for students verified with an eligible college email.",
+    note: "College email verification",
+  },
+  {
+    no: "02",
+    icon: Compass,
+    title: "Discover by interest",
+    detail: "Find people through interests, branch, year and the things you want to do.",
+    note: "People · clubs · study groups",
+  },
+  {
+    no: "03",
+    icon: UsersRound,
+    title: "Connect with intent",
+    detail: "Ask to connect, find teammates, or start a conversation with someone new.",
+    note: "Connections · messages · events",
+  },
 ];
 
 function Landing() {
   return (
-    <div className="min-h-screen">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <Logo />
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <Button asChild variant="ghost"><Link to="/auth">Sign in</Link></Button>
-          <Button asChild variant="ink"><Link to="/auth" search={{ mode: "signup" }}>Join your campus</Link></Button>
-        </div>
+    <div className="min-h-screen overflow-hidden bg-background">
+      <header className="glass-surface absolute inset-x-0 top-0 z-20 border-x-0 border-t-0 border-border/70 bg-background/85">
+        <nav aria-label="Main navigation" className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 md:px-10">
+          <Link to="/" aria-label="Campus Sync home"><Logo /></Link>
+          <div className="hidden items-center gap-8 text-[13px] text-muted-foreground lg:flex">
+            <a className="transition-colors hover:text-primary" href="#discover">Discover</a>
+            <a className="transition-colors hover:text-primary" href="#how-it-works">How it works</a>
+            <a className="transition-colors hover:text-primary" href="#privacy">Privacy</a>
+          </div>
+          <div className="flex items-center gap-2 sm:gap-4">
+            <Button asChild variant="ghost" className="h-10 text-muted-foreground">
+              <Link to="/auth">Sign in</Link>
+            </Button>
+            <Button asChild className="h-10 px-4">
+              <Link to="/auth" search={{ mode: "signup" }}>Join your campus</Link>
+            </Button>
+          </div>
+        </nav>
       </header>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-10 md:grid-cols-[1.1fr_1fr] md:pt-20">
-        <div className="animate-rise">
-          <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
-            <ShieldCheck className="size-3.5" /> Verified with your college email
-          </span>
-          <h1 className="mt-6 text-5xl font-extrabold leading-[1.02] md:text-7xl">
-            Your college.<br />Your people.<br /><span className="text-primary">Your network.</span>
-          </h1>
-          <p className="mt-6 max-w-md text-lg text-muted-foreground">
-            A private digital layer of your campus. Find classmates who share your interests, teammates for the next hackathon, and people worth knowing.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg"><Link to="/auth" search={{ mode: "signup" }}>Find your people</Link></Button>
-            <Button asChild size="lg" variant="outline"><Link to="/auth">I have an account</Link></Button>
-          </div>
-        </div>
-
-        <div className="relative aspect-square rounded-3xl bg-card grid-paper shadow-card">
-          <svg className="absolute inset-0 size-full" viewBox="0 0 100 100" aria-hidden>
-            {[[20, 24], [80, 16], [16, 76], [82, 78]].map(([x, y], i) => (
-              <line key={i} x1="50" y1="50" x2={x} y2={y} stroke="var(--primary)" strokeWidth="0.35" strokeDasharray="1.2 1.2" />
-            ))}
-          </svg>
-          <div className="absolute left-1/2 top-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-lg font-extrabold text-primary-foreground ring-8 ring-accent">
-            YOU
-          </div>
-          {NODES.map((n, i) => (
-            <div key={n.label} className="animate-rise absolute rounded-xl bg-background px-3 py-2 shadow-card" style={{ left: n.x, top: n.y, animationDelay: `${150 + i * 100}ms` }}>
-              <div className="text-sm font-semibold">{n.label}</div>
-              <div className="font-mono text-[11px] text-muted-foreground">{n.sub}</div>
+      <main>
+        <section className="relative isolate min-h-[760px] bg-background text-foreground md:min-h-[820px]">
+          <div className="hero-atmosphere absolute inset-0 -z-20" />
+          <div className="hero-contour absolute inset-0 -z-10 opacity-70" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/85 to-transparent" />
+          <div className="mx-auto grid min-h-[760px] max-w-[1440px] items-center gap-8 px-5 pb-16 pt-32 md:min-h-[820px] md:grid-cols-[1.05fr_.95fr] md:px-10 md:pb-20 md:pt-28">
+            <div className="animate-rise relative z-10 max-w-2xl">
+              <div className="mb-8 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
+                <span className="size-1.5 rounded-full bg-primary" /> A more connected campus
+              </div>
+              <h1 className="display-serif text-[clamp(3.7rem,8vw,7.8rem)] leading-[.93] text-foreground">
+                Your college.<br />Your people.<br /><span className="text-primary">Your network.</span>
+              </h1>
+              <p className="mt-8 max-w-lg text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
+                Find classmates, teammates and people worth knowing — all in one place.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <Button asChild size="lg" className="h-12 px-6">
+                  <Link to="/auth" search={{ mode: "signup" }}>Find your people <ArrowRight className="ml-2 size-4" /></Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="h-12 px-5">
+                  <Link to="/auth">I have an account</Link>
+                </Button>
+              </div>
+              <a href="#discover" className="mt-16 inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-primary">
+                Explore Campus Sync <ArrowDown className="size-3.5" />
+              </a>
             </div>
-          ))}
-        </div>
-      </section>
 
-      <section className="bg-ink py-20 text-ink-foreground">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-3">
-          {[
-            { icon: ShieldCheck, t: "Only your college", d: "Sign up with your official college email. Everyone you see is a verified student from your campus." },
-            { icon: Compass, t: "Discover by interest", d: "Search by branch, year or interest. People who share what you care about show up first." },
-            { icon: Users, t: "Connect with intent", d: "Say what you're looking for — study group, hackathon team, co-founder, or just friends." },
-          ].map((f) => (
-            <div key={f.t}>
-              <f.icon className="size-6 text-primary" />
-              <h3 className="mt-4 text-xl font-bold">{f.t}</h3>
-              <p className="mt-2 text-sm opacity-70">{f.d}</p>
+            <div aria-label="Campus Sync feature preview" className="relative mx-auto hidden h-[520px] w-full max-w-[590px] items-center justify-center md:flex">
+              <div className="absolute inset-8 rounded-full border border-primary/10" />
+              <div className="absolute inset-20 rounded-full border border-primary/10" />
+              <div className="absolute left-[12%] top-[17%] h-36 w-36 rounded-full bg-primary/[0.08] blur-3xl" />
+              <div className="glass-surface relative w-[min(100%,420px)] rotate-[2deg] border-primary/15 bg-card/90 p-2 shadow-[0_36px_110px_-40px_rgba(15,34,56,.22)]">
+                <div className="border border-border/70 bg-card p-5 sm:p-7">
+                  <div className="flex items-center justify-between border-b border-border pb-5">
+                    <Logo />
+                    <span className="flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-muted-foreground"><span className="size-1.5 rounded-full bg-primary" /> Student space</span>
+                  </div>
+                  <div className="pt-7">
+                    <p className="text-[9px] uppercase tracking-[0.2em] text-muted-foreground">Find your next thing</p>
+                    <h2 className="display-serif mt-2 text-3xl text-foreground">A campus full of possibility.</h2>
+                    <div className="mt-6 divide-y divide-border border-y border-border">
+                      <PreviewRow index="01" title="Discover people" caption="Interests, branches and shared goals" icon={<Compass className="size-4" />} />
+                      <PreviewRow index="02" title="Find your community" caption="Clubs, study groups and projects" icon={<UsersRound className="size-4" />} />
+                      <PreviewRow index="03" title="Start a conversation" caption="Connect first, then message" icon={<ArrowRight className="size-4" />} />
+                    </div>
+                  </div>
+                  <div className="mt-5 flex items-center gap-2 text-[10px] text-muted-foreground"><ShieldCheck className="size-3.5 text-primary" /> College email verified</div>
+                </div>
+              </div>
+              <div className="absolute bottom-[7%] right-[2%] h-24 w-24 rounded-full bg-primary/[0.08] blur-2xl" />
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border bg-card p-8 md:flex-row md:items-center md:p-12">
-          <div>
-            <div className="flex items-center gap-2 text-sm font-semibold text-primary"><Ban className="size-4" /> No ads. Ever.</div>
-            <h2 className="mt-2 text-3xl font-extrabold">Free for students. No sponsored posts, no tracking, no junk.</h2>
           </div>
-          <Button asChild size="lg" variant="ink"><Link to="/auth" search={{ mode: "signup" }}>Get started</Link></Button>
-        </div>
-      </section>
+          <div className="absolute inset-x-0 bottom-0 h-px bg-border" />
+        </section>
 
-      <footer className="mx-auto max-w-6xl px-6 pb-10 text-xs text-muted-foreground">© {new Date().getFullYear()} Campus · Built for students</footer>
+        <section id="discover" className="bg-background px-5 py-24 md:px-10 md:py-32">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="grid gap-8 border-b border-border pb-12 md:grid-cols-[.7fr_1.3fr] md:items-end md:pb-16">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Made for campus life</p>
+              <h2 className="display-serif max-w-3xl text-4xl leading-[1.05] md:text-6xl">Good things happen when you find your people.</h2>
+            </div>
+            <div id="how-it-works" className="grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+              {FEATURES.map(({ no, icon: Icon, title, detail, note }) => (
+                <article key={no} className="py-8 md:px-8 md:py-10 first:md:pl-0 last:md:pr-0">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] text-muted-foreground">{no}</span>
+                    <Icon className="size-[18px] text-foreground/75" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="mt-9 text-xl font-medium tracking-tight">{title}</h3>
+                  <p className="mt-3 min-h-[56px] max-w-sm text-sm leading-6 text-muted-foreground">{detail}</p>
+                  <p className="mt-7 border-t border-border pt-4 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{note}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="privacy" className="border-y border-border bg-secondary/45 px-5 py-20 text-foreground md:px-10 md:py-28">
+          <div className="mx-auto grid max-w-[1200px] gap-12 md:grid-cols-[.75fr_1.25fr] md:items-center">
+            <div>
+              <div className="flex size-11 items-center justify-center border border-border bg-card"><LockKeyhole className="size-5 text-primary" strokeWidth={1.5} /></div>
+              <p className="mt-7 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Your space, your call</p>
+            </div>
+            <div>
+              <h2 className="display-serif text-4xl leading-tight md:text-6xl">A more thoughtful way to meet on campus.</h2>
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">
+                Campus Sync is built around college email verification, connection requests and controls for managing who can discover you. Take a moment to review your visibility settings, and use block or report controls if an interaction feels wrong.
+              </p>
+              <Link to="/auth" search={{ mode: "signup" }} className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:underline">
+                Join your campus <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="px-5 py-24 md:px-10 md:py-36">
+          <div className="mx-auto max-w-[1200px]">
+            <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Campus is more than a place</p>
+            <div className="mt-6 flex flex-col items-start justify-between gap-9 md:flex-row md:items-end">
+              <div>
+                <h2 className="display-serif max-w-3xl text-5xl leading-[1.02] md:text-7xl">Your campus is bigger than your classroom.</h2>
+                <p className="mt-6 text-sm text-muted-foreground md:text-base">Find your people. Build your network. Make campus life count.</p>
+              </div>
+              <Button asChild size="lg" className="h-12 shrink-0 px-6">
+                <Link to="/auth" search={{ mode: "signup" }}>Join Campus Sync <ArrowRight className="ml-2 size-4" /></Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-border px-5 py-7 md:px-10">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <Link to="/" aria-label="Campus Sync home"><Logo className="text-foreground" /></Link>
+          <span>© {new Date().getFullYear()} Campus Sync</span>
+          <div className="flex gap-5"><a href="#privacy" className="hover:text-foreground">Privacy</a><Link to="/auth" className="hover:text-foreground">Sign in</Link></div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function PreviewRow({ index, title, caption, icon }: { index: string; title: string; caption: string; icon: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3 py-4">
+      <span className="font-mono text-[9px] text-muted-foreground">{index}</span>
+      <span className="grid size-9 shrink-0 place-items-center border border-border text-primary">{icon}</span>
+      <div className="min-w-0 flex-1">
+        <p className="text-[13px] font-medium text-foreground">{title}</p>
+        <p className="mt-1 truncate text-[10px] text-muted-foreground">{caption}</p>
+      </div>
+      <ArrowRight className="size-3.5 text-muted-foreground" />
     </div>
   );
 }

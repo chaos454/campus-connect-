@@ -13,7 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { feedQuery, myId, timeAgo } from "@/lib/social";
 
 export const Route = createFileRoute("/_authenticated/feed")({
-  head: () => ({ meta: [{ title: "Feed — Campus" }, { name: "description", content: "Updates from students at your college." }] }),
+  head: () => ({ meta: [{ title: "Feed — Campus Sync" }, { name: "description", content: "Updates from students at your college." }] }),
   component: Feed,
 });
 

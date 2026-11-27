@@ -12,7 +12,7 @@ import { inboxQuery, threadQuery, timeAgo } from "@/lib/social";
 
 export const Route = createFileRoute("/_authenticated/messages")({
   validateSearch: (s: Record<string, unknown>) => ({ with: typeof s['with'] === "string" ? s['with'] : undefined }),
-  head: () => ({ meta: [{ title: "Messages — Campus" }, { name: "description", content: "Chat with your connections." }] }),
+  head: () => ({ meta: [{ title: "Messages — Campus Sync" }, { name: "description", content: "Chat with your connections." }] }),
   component: Messages,
 });
 

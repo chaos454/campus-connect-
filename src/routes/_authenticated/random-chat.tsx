@@ -32,7 +32,7 @@ async function executeAction(action: ChatAction) {
 }
 
 export const Route = createFileRoute("/_authenticated/random-chat")({
-  head: () => ({ meta: [{ title: "Random chat — Campus" }, { name: "description", content: "Anonymous, same-campus conversations." }] }),
+  head: () => ({ meta: [{ title: "Random chat — Campus Sync" }, { name: "description", content: "Anonymous, same-campus conversations." }] }),
   component: RandomChat,
 });
 

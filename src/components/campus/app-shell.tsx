@@ -44,25 +44,25 @@ export function AppShell({ children }: { children: ReactNode }) {
   const college = profile?.colleges as { short_name: string } | null | undefined;
 
   return (
-    <div className="min-h-screen md:grid md:grid-cols-[240px_1fr]">
-      <aside className="sticky top-0 hidden h-screen flex-col border-r bg-sidebar p-4 md:flex">
+    <div className="min-h-screen bg-background md:grid md:grid-cols-[248px_1fr]">
+      <aside className="sticky top-0 hidden h-screen flex-col border-r border-sidebar-border bg-sidebar px-4 py-6 md:flex">
         <Link to="/home" className="px-2 py-1"><Logo /></Link>
         {college && (
-          <div className="mt-4 rounded-xl bg-card px-3 py-2 text-xs shadow-card">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Verified campus</div>
-            <div className="font-semibold">{college.short_name}</div>
+          <div className="mt-5 border-y border-sidebar-border px-3 py-3 text-xs">
+            <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Verified campus</div>
+            <div className="mt-1 truncate font-medium">{college.short_name}</div>
           </div>
         )}
-        <nav className="mt-6 flex flex-1 flex-col gap-0.5 overflow-y-auto">
+        <nav aria-label="Main navigation" className="mt-6 flex flex-1 flex-col gap-1 overflow-y-auto">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to}
-              className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              activeProps={{ className: "!bg-card !text-foreground shadow-card" }}>
-              <n.icon className="size-4" /> {n.label}
+              className="flex items-center gap-3 rounded-md px-3 py-2.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+              activeProps={{ className: "!bg-sidebar-accent !text-sidebar-foreground" }}>
+              <n.icon className="size-4 opacity-75" /> {n.label}
             </Link>
           ))}
         </nav>
-        <div className="mt-auto flex items-center gap-2 border-t pt-4">
+        <div className="mt-auto flex items-center gap-2 border-t border-sidebar-border pt-4">
           {profile && (
             <Link to="/u/$username" params={{ username: profile.username }} className="flex min-w-0 flex-1 items-center gap-2">
               <Avatar name={profile.full_name} src={profile.avatar_url} size="sm" />
@@ -76,7 +76,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b bg-background/90 px-4 py-3 backdrop-blur md:hidden">
+      <header className="glass-surface sticky top-0 z-20 flex items-center justify-between border-b border-border/80 px-4 py-3 md:hidden">
         <Logo />
         <div className="flex items-center gap-2">
           <ThemeToggle />
@@ -84,20 +84,20 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 md:px-10 md:pt-10">
-        {isLoading || !profile ? <div className="h-40 animate-pulse rounded-2xl bg-muted" /> : children}
+      <main className="mx-auto w-full max-w-[1440px] px-4 pb-28 pt-7 md:px-10 md:pb-12 md:pt-12">
+        {isLoading || !profile ? <div className="h-40 animate-pulse rounded-2xl bg-muted" /> : <div className="page-enter">{children}</div>}
       </main>
 
-      <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
-        {NAV.filter((n) => ["/home", "/explore-colleges", "/random-connect", "/messages"].includes(n.to)).map((n) => (
+      <nav aria-label="Main navigation" className="glass-surface fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border pb-[env(safe-area-inset-bottom)] md:hidden">
+        {NAV.filter((n) => ["/home", "/discover", "/random-connect", "/messages"].includes(n.to)).map((n) => (
           <Link key={n.to} to={n.to} onClick={() => setMoreOpen(false)} className="flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium text-muted-foreground"
-            activeProps={{ className: "!text-primary" }}>
+            activeProps={{ className: "!text-foreground" }}>
             <n.icon className="size-5" /> <span className="truncate">{n.label}</span>
           </Link>
         ))}
         <div className="relative flex min-w-0 justify-center">
-          {moreOpen && <div className="absolute bottom-full right-2 mb-2 grid w-60 gap-1 rounded-2xl border bg-card p-2 shadow-xl">
-            {NAV.filter((n) => !["/home", "/explore-colleges", "/random-connect", "/messages"].includes(n.to)).map((n) => <Link key={n.to} to={n.to} onClick={() => setMoreOpen(false)} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"><n.icon className="size-4" />{n.label}</Link>)}
+          {moreOpen && <div className="glass-surface absolute bottom-full right-2 mb-2 grid w-60 gap-1 rounded-2xl p-2 shadow-xl">
+            {NAV.filter((n) => !["/home", "/discover", "/random-connect", "/messages"].includes(n.to)).map((n) => <Link key={n.to} to={n.to} onClick={() => setMoreOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"><n.icon className="size-4" />{n.label}</Link>)}
           </div>}
           <button type="button" onClick={() => setMoreOpen((open) => !open)} aria-expanded={moreOpen} aria-label={moreOpen ? "Close more navigation" : "More navigation"} className="flex min-h-16 w-full flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium text-muted-foreground hover:text-foreground">
             <MoreHorizontal className="size-5" /><span>More</span>

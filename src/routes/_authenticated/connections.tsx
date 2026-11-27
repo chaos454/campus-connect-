@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { connectionsQuery, yearLabel } from "@/lib/campus";
 
 export const Route = createFileRoute("/_authenticated/connections")({
-  head: () => ({ meta: [{ title: "Connections — Campus" }] }),
+  head: () => ({ meta: [{ title: "Connections — Campus Sync" }] }),
   component: Connections,
 });
 

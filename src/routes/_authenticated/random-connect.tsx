@@ -37,7 +37,7 @@ function explainRandomConnectError(error: unknown) {
 }
 
 export const Route = createFileRoute("/_authenticated/random-connect")({
-  head: () => ({ meta: [{ title: "Random Connect — Campus" }, { name: "description", content: "Meet a student from another college." }] }),
+  head: () => ({ meta: [{ title: "Random Connect — Campus Sync" }, { name: "description", content: "Meet a student from another college." }] }),
   component: RandomConnect,
 });
 

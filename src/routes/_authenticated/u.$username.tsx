@@ -8,7 +8,7 @@ import { meQuery, studentQuery, yearLabel } from "@/lib/campus";
 import { StudentSafetyActions } from "@/components/campus/student-safety-actions";
 
 export const Route = createFileRoute("/_authenticated/u/$username")({
-  head: () => ({ meta: [{ title: "Profile — Campus" }] }),
+  head: () => ({ meta: [{ title: "Profile — Campus Sync" }] }),
   component: Profile,
 });
 

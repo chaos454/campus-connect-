@@ -13,7 +13,7 @@ import { meQuery } from "@/lib/campus";
 import { ReportContentButton } from "@/components/campus/report-content-button";
 
 export const Route = createFileRoute("/_authenticated/events")({
-  head: () => ({ meta: [{ title: "Events — Campus" }, { name: "description", content: "Upcoming events at your college." }] }),
+  head: () => ({ meta: [{ title: "Events — Campus Sync" }, { name: "description", content: "Upcoming events at your college." }] }),
   component: Events,
 });
 

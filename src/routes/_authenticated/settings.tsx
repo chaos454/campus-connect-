@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/settings")({
-  head: () => ({ meta: [{ title: "Settings — Campus" }] }),
+  head: () => ({ meta: [{ title: "Settings — Campus Sync" }] }),
   component: Settings,
 });
 

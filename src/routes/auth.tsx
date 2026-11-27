@@ -18,7 +18,7 @@ export const Route = createFileRoute("/auth")({
   }),
   head: () => ({
     meta: [
-      { title: "Sign in — Campus" },
+      { title: "Sign in — Campus Sync" },
       {
         name: "description",
         content: "Sign in or join Campus with your college email.",
@@ -289,37 +289,37 @@ function AuthPage() {
   }
 
   return (
-    <div className="relative grid min-h-screen md:grid-cols-2">
+    <div className="relative grid min-h-screen bg-background md:grid-cols-[.9fr_1.1fr]">
       <div className="absolute right-4 top-4 z-10 md:right-6 md:top-6">
         <ThemeToggle />
       </div>
 
-      <div className="hidden flex-col justify-between bg-ink p-10 text-ink-foreground md:flex">
+      <div className="relative hidden min-h-screen flex-col justify-between overflow-hidden border-r border-border bg-secondary/45 p-10 text-foreground md:flex lg:p-16">
+        <div className="absolute -right-36 top-[18%] size-[28rem] rounded-full border border-primary/[0.08]" />
+        <div className="absolute -right-16 top-[29%] size-[20rem] rounded-full border border-primary/[0.06]" />
         <Link to="/">
           <Logo />
         </Link>
 
-        <div>
-          <h2 className="text-4xl font-extrabold leading-tight">
-            Find your people
-            <br />
-            on campus.
+        <div className="relative max-w-xl">
+          <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Your campus, connected</p>
+          <h2 className="display-serif mt-6 text-6xl leading-[.98] lg:text-7xl">
+            Find your people<br />on campus.
           </h2>
 
-          <p className="mt-4 max-w-sm opacity-70">
-            Only verified students from your college can see you. Free and
-            ad-free, always.
+          <p className="mt-6 max-w-sm text-sm leading-7 text-muted-foreground">
+            Join a student network for finding classmates, communities and people to build with.
           </p>
         </div>
 
-        <span className="font-mono text-xs opacity-50">
-          VERIFIED · PRIVATE · AD-FREE
+        <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground">
+          VERIFIED · CAMPUS · COMMUNITY
         </span>
       </div>
 
-      <div className="flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-sm animate-rise">
-          <Link to="/" className="md:hidden">
+      <div className="flex min-h-screen items-center justify-center px-5 py-16 sm:px-10">
+        <div className="w-full max-w-[400px] animate-rise">
+          <Link to="/" className="mb-12 inline-flex md:hidden">
             <Logo />
           </Link>
 
@@ -406,7 +406,8 @@ function AuthPage() {
             </div>
           ) : (
             <>
-              <h1 className="mt-6 text-3xl font-extrabold md:mt-0">
+              <p className="mb-4 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Campus Sync · Student network</p>
+              <h1 className="text-3xl font-semibold tracking-tight md:mt-0">
                 {mode === "signup"
                   ? "Join your campus"
                   : mode === "reset"

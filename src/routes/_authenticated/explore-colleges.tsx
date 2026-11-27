@@ -12,7 +12,7 @@ import { INTERESTS, exploreStudentsQuery, yearLabel, type Student } from "@/lib/
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/explore-colleges")({
-  head: () => ({ meta: [{ title: "Explore Colleges — Campus" }, { name: "description", content: "Meet students across Campus Connect colleges." }] }),
+  head: () => ({ meta: [{ title: "Explore Colleges — Campus Sync" }, { name: "description", content: "Meet students across Campus Connect colleges." }] }),
   component: ExploreColleges,
 });
 

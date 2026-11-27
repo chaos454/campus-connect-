@@ -6,7 +6,7 @@ import { Logo } from "@/components/campus/bits";
 import { ProfileForm } from "@/components/campus/profile-form";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
-  head: () => ({ meta: [{ title: "Set up your profile — Campus" }] }),
+  head: () => ({ meta: [{ title: "Set up your profile — Campus Sync" }] }),
   component: Onboarding,
 });
 

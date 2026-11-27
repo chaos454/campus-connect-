@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { studentsQuery } from "@/lib/campus";
 
 export const Route = createFileRoute("/_authenticated/discover")({
-  head: () => ({ meta: [{ title: "Discover — Campus" }] }),
+  head: () => ({ meta: [{ title: "Discover — Campus Sync" }] }),
   component: Discover,
 });
 
