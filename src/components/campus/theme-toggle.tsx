@@ -8,7 +8,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     root.classList.toggle("dark", isDark);
     root.style.colorScheme = isDark ? "dark" : "light";
     try {
-      localStorage.setItem("campus-theme", isDark ? "dark" : "light");
+      localStorage.setItem("campus-theme-v2", isDark ? "dark" : "light");
     } catch {
       // Theme still works for the current tab when storage is unavailable.
     }

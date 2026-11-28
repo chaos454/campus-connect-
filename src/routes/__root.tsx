@@ -115,7 +115,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{const saved=localStorage.getItem('campus-theme');const dark=saved==='dark';document.documentElement.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light'}catch{document.documentElement.classList.remove('dark');document.documentElement.style.colorScheme='light'}`,
+            __html: `try{const saved=localStorage.getItem('campus-theme-v2');const dark=saved==='dark';document.documentElement.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light'}catch{document.documentElement.classList.remove('dark');document.documentElement.style.colorScheme='light'}`,
           }}
         />
         <HeadContent />
