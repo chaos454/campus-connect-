@@ -239,6 +239,79 @@
   .glass-surface { background-color: var(--color-card); }
 }
 
+@keyframes mobile-glass-nav-enter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mobile-glass-menu-enter {
+  from { opacity: 0; transform: translateY(5px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 767px) {
+  .mobile-glass-nav {
+    position: fixed;
+    right: max(.75rem, env(safe-area-inset-right));
+    bottom: max(.5rem, env(safe-area-inset-bottom));
+    left: max(.75rem, env(safe-area-inset-left));
+    border-radius: 1.25rem;
+    animation: mobile-glass-nav-enter 360ms cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  .mobile-glass-nav-link {
+    position: relative;
+    isolation: isolate;
+    transition: color 180ms ease, transform 160ms cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .mobile-glass-nav-link::before {
+    position: absolute;
+    z-index: 0;
+    top: .35rem;
+    left: 50%;
+    width: 2.5rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-primary) 11%, var(--color-card));
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) scale(.88);
+    transition: opacity 180ms ease, transform 220ms cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .mobile-glass-nav-link > * { position: relative; z-index: 1; }
+  .mobile-glass-nav-long-label {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    line-height: 1.05;
+    text-align: center;
+    text-overflow: clip;
+    white-space: normal;
+  }
+  .mobile-glass-nav-link-active::before { opacity: 1; transform: translateX(-50%) scale(1); }
+  .mobile-glass-nav-link:active { transform: scale(.95); }
+  .mobile-glass-nav-link svg { transition: transform 180ms cubic-bezier(.2, .7, .2, 1); }
+  .mobile-glass-nav-link-active > svg { transform: translateY(-1px); }
+  .mobile-glass-nav-more[aria-expanded="true"] > svg { transform: rotate(90deg); }
+
+  .mobile-glass-nav-menu {
+    position: absolute;
+    right: 0;
+    width: min(15rem, calc(100vw - 2rem));
+    max-height: min(65dvh, 24rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    animation: mobile-glass-menu-enter 180ms cubic-bezier(.2, .7, .2, 1) both;
+    transform-origin: bottom right;
+  }
+
+  .mobile-glass-nav-menu-link { transition: color 160ms ease, background-color 160ms ease; }
+  .mobile-glass-nav-menu-link-active { background-color: color-mix(in oklab, var(--color-primary) 9%, var(--color-card)); }
+}
+
 /* Keep semantic warning, destructive, and focus colors intact; soften neutral dividers only. */
 :where(.border-border, .border-input, .border-sidebar-border) {
   border-color: var(--surface-edge);

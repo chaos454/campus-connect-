@@ -88,18 +88,18 @@ export function AppShell({ children }: { children: ReactNode }) {
         {isLoading || !profile ? <div className="h-40 animate-pulse rounded-2xl bg-muted" /> : <div className="page-enter">{children}</div>}
       </main>
 
-      <nav aria-label="Main navigation" className="glass-surface fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav aria-label="Main navigation" className="glass-surface mobile-glass-nav fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border md:hidden">
         {NAV.filter((n) => ["/home", "/discover", "/random-connect", "/messages"].includes(n.to)).map((n) => (
-          <Link key={n.to} to={n.to} onClick={() => setMoreOpen(false)} className="flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium text-muted-foreground"
-            activeProps={{ className: "!text-foreground" }}>
-            <n.icon className="size-5" /> <span className="truncate">{n.label}</span>
+          <Link key={n.to} to={n.to} onClick={() => setMoreOpen(false)} className="mobile-glass-nav-link flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium text-muted-foreground"
+            activeProps={{ className: "mobile-glass-nav-link-active !text-foreground" }}>
+            <n.icon className="size-5" /> <span className={n.to === "/random-connect" ? "mobile-glass-nav-long-label" : "truncate"}>{n.label}</span>
           </Link>
         ))}
         <div className="relative flex min-w-0 justify-center">
-          {moreOpen && <div className="glass-surface absolute bottom-full right-2 mb-2 grid w-60 gap-1 rounded-2xl p-2 shadow-xl">
-            {NAV.filter((n) => !["/home", "/discover", "/random-connect", "/messages"].includes(n.to)).map((n) => <Link key={n.to} to={n.to} onClick={() => setMoreOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"><n.icon className="size-4" />{n.label}</Link>)}
+          {moreOpen && <div className="glass-surface mobile-glass-nav-menu absolute bottom-full right-2 mb-2 grid w-60 gap-1 rounded-2xl p-2 shadow-xl">
+            {NAV.filter((n) => !["/home", "/discover", "/random-connect", "/messages"].includes(n.to)).map((n) => <Link key={n.to} to={n.to} onClick={() => setMoreOpen(false)} className="mobile-glass-nav-menu-link flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground" activeProps={{ className: "mobile-glass-nav-menu-link-active !text-foreground" }}><n.icon className="size-4" />{n.label}</Link>)}
           </div>}
-          <button type="button" onClick={() => setMoreOpen((open) => !open)} aria-expanded={moreOpen} aria-label={moreOpen ? "Close more navigation" : "More navigation"} className="flex min-h-16 w-full flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium text-muted-foreground hover:text-foreground">
+          <button type="button" onClick={() => setMoreOpen((open) => !open)} aria-expanded={moreOpen} aria-label={moreOpen ? "Close more navigation" : "More navigation"} className="mobile-glass-nav-link mobile-glass-nav-more flex min-h-16 w-full flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium text-muted-foreground hover:text-foreground">
             <MoreHorizontal className="size-5" /><span>More</span>
           </button>
         </div>
